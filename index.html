@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>StorageAtlas | Find & Compare Storage Units Near You</title>
+  <!-- Font Awesome 6 (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Modern, clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Web 2.0 style: cards, subtle shadows, soft gradients */
+    .hero {
+      background: linear-gradient(135deg, #0b2b26 0%, #1a4a44 100%);
+      color: white;
+      padding: 56px 0 64px;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 48px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary i {
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: #f59e0b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* keyword styling = internal relevant links */
+    .keyword-link {
+      color: #1e7b6e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px dotted #9ed9cf;
+      transition: 0.2s;
+    }
+
+    .keyword-link:hover {
+      color: #0b2b26;
+      border-bottom-color: #0b2b26;
+    }
+
+    /* card style */
+    .card {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      padding: 32px;
+      margin-bottom: 48px;
+      transition: 0.2s;
+      border: 1px solid #eef2f6;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #1a4a44, #2c7a6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .article-content p {
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      color: #1e293b;
+    }
+
+    .article-content h2 {
+      font-size: 1.6rem;
+      margin: 1.8rem 0 1rem;
+      font-weight: 600;
+      color: #0f2c28;
+    }
+
+    .article-content h3 {
+      font-size: 1.3rem;
+      margin: 1.5rem 0 0.75rem;
+      font-weight: 600;
+      color: #2c5a52;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .map-container {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .social-icon {
+      background: #f1f5f9;
+      width: 52px;
+      height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-size: 1.8rem;
+      color: #2d6a5e;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #e2e8f0;
+      transform: scale(1.05);
+      color: #0b2b26;
+    }
+
+    .contact-info {
+      background: #f1f9f7;
+      padding: 24px;
+      border-radius: 28px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1rem;
+    }
+
+    .contact-item i {
+      width: 28px;
+      color: #1e7b6e;
+      font-size: 1.3rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 48px;
+      padding: 28px 0;
+      border-top: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 24px;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 10px;
+    }
+    .badge {
+      background: #eef2ff;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e4a46;
+    }
+    .website-link {
+      font-weight: 700;
+      background: #fef9e3;
+      padding: 10px 20px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .website-link a {
+      color: #b45309;
+      text-decoration: none;
+    }
+    .website-link:hover {
+      background: #ffedd5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <h1>📦 Smart Storage Finder</h1>
+    <p>Compare, discover & secure the best <strong>storage units near me</strong> with StorageAtlas — your intelligent self storage directory.</p>
+    <a href="https://storageatlas.co" target="_blank" class="btn-primary">
+      <i class="fas fa-arrow-right"></i> Visit StorageAtlas.co
+    </a>
+  </div>
+</div>
+
+<main class="container">
+  <!-- ARTICLE SECTION (Full article with keyword internal links) -->
+  <div class="card">
+    <div class="article-content">
+      <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">The Ultimate Guide to Finding the Best Storage Units Near Me</h1>
+      <div class="badge-list">
+        <span class="badge"><i class="fas fa-map-marker-alt"></i> Local search</span>
+        <span class="badge"><i class="fas fa-chart-line"></i> Price compare</span>
+        <span class="badge"><i class="fas fa-shield-alt"></i> Secure options</span>
+      </div>
+      <p>In today’s fast-paced world, space has become a luxury. Whether you’re moving, downsizing, running a business, or simply trying to declutter your home, self-storage has become an essential solution. But with so many options available, how do you find the right facility that fits your needs and budget?</p>
+      <p>That’s where <strong><a href="https://storageatlas.co" target="_blank" class="keyword-link">StorageAtlas</a></strong> comes in — a powerful and free <a href="#" class="keyword-link" onclick="smoothScrollToMap(); return false;">self storage directory</a> designed to simplify your search and help you confidently choose the best option. In this guide, we’ll explore how to <a href="#" class="keyword-link" onclick="smoothScrollToMap(); return false;">find storage facilities</a>, compare options effectively, and make the most out of a modern <a href="#" class="keyword-link" onclick="smoothScrollToMap(); return false;">storage unit finder</a>.</p>
+
+      <h2>Why Self-Storage Is More Important Than Ever</h2>
+      <p>Self-storage is no longer just for moving houses. It has evolved into a flexible solution for a wide range of needs: Temporary storage during relocation, long-term storage for seasonal items, business inventory management, document archiving, vehicle or equipment storage. With increasing urbanization and limited living space, more people are searching for <strong><a href="#" class="keyword-link" onclick="smoothScrollToMap(); return false;">storage units near me</a></strong> to create extra room without giving up their belongings.</p>
+
+      <h2>The Challenge: Too Many Choices, Not Enough Clarity</h2>
+      <p>When you search online for <strong>storage units near me</strong>, you’re often flooded with dozens (or hundreds) of options. Each facility claims to be the best, but how do you really know? Common challenges include lack of transparent pricing, confusing unit size comparisons, limited or unreliable reviews, difficulty identifying nearby options. Without a reliable system, finding the right storage solution can quickly become overwhelming.</p>
+
+      <h2>StorageAtlas: A Smarter Way to Find Storage Facilities</h2>
+      <p>StorageAtlas solves these problems by offering a centralized platform where users can easily <a href="#" class="keyword-link" onclick="smoothScrollToMap(); return false;">find storage facilities</a>, compare them, and make informed decisions.<br>👉 <strong><a href="https://storageatlas.co" target="_blank" class="keyword-link">Visit the platform here: https://storageatlas.co</a></strong></p>
+      
+      <h3>Key Features of StorageAtlas</h3>
+      <p><strong>1. Comprehensive Self Storage Directory:</strong> StorageAtlas acts as a powerful <a href="#" class="keyword-link">self storage directory</a>, listing facilities across North America. Instead of visiting multiple websites, users can browse everything in one place.</p>
+      <p><strong>2. Location-Based Search:</strong> Simply enter your location and instantly discover the best <strong>storage units near me</strong>. The platform prioritizes convenience, helping you find nearby options quickly.</p>
+      <p><strong>3. Easy Comparison Tools:</strong> One of the standout features is the ability to <a href="#" class="keyword-link">compare storage units</a> side-by-side. You can evaluate pricing, unit sizes, amenities, security features, and customer reviews. This ensures you’re not just choosing the closest option but the best one.</p>
+      <p><strong>4. Verified Reviews and Ratings:</strong> Real user feedback helps you make confident decisions. Instead of guessing, you can rely on authentic experiences from previous customers.</p>
+      <p><strong>5. User-Friendly Storage Unit Finder:</strong> The intuitive interface makes StorageAtlas an efficient <a href="#" class="keyword-link">storage unit finder</a>. Whether you're a first-time user or experienced renter, navigation is simple and fast.</p>
+
+      <h2>How to Use a Storage Unit Finder Effectively</h2>
+      <p>Using a platform like StorageAtlas can save time and money but only if you know how to use it properly.</p>
+      <p><strong>Step 1: Define Your Needs</strong> – What items are you storing? How much space? Do you require climate control? Having clear answers will help narrow down your options quickly.</p>
+      <p><strong>Step 2: Search for Storage Units Near You</strong> – Go to StorageAtlas and enter your location to find <strong>storage units near me</strong>. This will generate a list of nearby facilities tailored to your area.</p>
+      <p><strong>Step 3: Compare Storage Units</strong> – Don’t settle for the first option. Use the platform to <a href="#" class="keyword-link">compare storage units</a> based on price, accessibility, security, and cleanliness. Comparing ensures you get the best value for your money.</p>
+      <p><strong>Step 4: Read Reviews Carefully</strong> – Reviews are one of the most valuable tools when you try to <a href="#" class="keyword-link">find storage facilities</a>. Look for patterns in feedback, recurring complaints, and management responsiveness.</p>
+      <p><strong>Step 5: Make an Informed Decision</strong> – Once you've evaluated your options, choose the facility that best aligns with your needs and budget. StorageAtlas simplifies this process by presenting all relevant information in one place.</p>
+
+      <h2>Benefits of Using a Self Storage Directory</h2>
+      <p>Using a dedicated <strong>self storage directory</strong> like StorageAtlas offers several advantages: Saves Time, Better Transparency, Smarter Decisions, Cost Efficiency. By comparing prices, you’re more likely to find affordable options without sacrificing quality.</p>
+
+      <h2>Tips for Choosing the Right Storage Unit</h2>
+      <p>Even with the best <strong>storage unit finder</strong>, keep these expert tips in mind: Choose the Right Size, Prioritize Security (cameras, gated access), Consider Location – sometimes a slightly farther facility offers better value, Check Accessibility, and Look for Climate Control for sensitive items.</p>
+
+      <p><strong>Who Can Benefit from StorageAtlas?</strong> Homeowners, students, businesses, travelers, renters in transition — no matter your situation, this platform makes it easier to <a href="#" class="keyword-link">find storage facilities</a> that match your specific needs.</p>
+
+      <p><strong>The Future of Storage Search</strong> – As technology evolves, platforms like StorageAtlas represent the future of storage discovery where users can instantly access, compare, and choose the best options without hassle. Instead of wasting hours searching manually, a smart <strong>storage unit finder</strong> puts everything at your fingertips.</p>
+
+      <p><strong>Final Thoughts:</strong> Finding the perfect storage solution doesn’t have to be complicated. With tools like StorageAtlas, you can easily search for <strong>storage units near me</strong>, explore a comprehensive <strong>self storage directory</strong>, and confidently <strong>compare storage units</strong> to make the best choice. Whether you’re storing personal belongings or managing business inventory, using a reliable platform to find storage facilities ensures you save time, money, and effort.</p>
+      <p style="margin-top: 20px;"><strong>Start your search today and experience a smarter way to store with StorageAtlas:</strong><br>👉 <a href="https://storageatlas.co" target="_blank" style="font-size:1.2rem;" class="keyword-link">https://storageatlas.co</a></p>
+    </div>
+  </div>
+
+  <!-- MAP + SIDEBAR (Embedded map + location demo) -->
+  <div class="grid-2col">
+    <!-- Map Embed Section -->
+    
+
+    <!-- Quick compare + website mention card -->
+    <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+      <i class="fas fa-warehouse" style="font-size: 2.2rem; color:#2c7a6e; margin-bottom: 12px;"></i>
+      <h3 style="font-size: 1.7rem; font-weight: 700;">Find, Compare & Save</h3>
+      <p style="margin: 16px 0;">Stop guessing — instantly <strong>compare storage units</strong> by price, reviews, size and security. The #1 <strong>self storage directory</strong> trusted by thousands.</p>
+      <div class="website-link" style="margin: 10px 0;">
+        <i class="fas fa-link"></i> <a href="https://storageatlas.co" target="_blank" style="text-decoration: none; font-weight: 700;">storageatlas.co</a>
+      </div>
+      <div style="margin-top: 20px;">
+        <span class="badge"><i class="fas fa-check-circle"></i> 10k+ facilities</span>
+        <span class="badge"><i class="fas fa-star"></i> Real reviews</span>
+        <span class="badge"><i class="fas fa-dollar-sign"></i> Best price match</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Additional note: website link + social media repeat subtle call to action -->
+  <div class="footer-note">
+    <p><strong>StorageAtlas</strong> — The most trusted <a href="https://storageatlas.co" target="_blank" style="color:#1e7b6e; text-decoration: none;">self storage directory</a> to <strong>find storage facilities</strong> and <strong>compare storage units</strong> near you.</p>
+    <p style="margin-top: 12px;">© 2025 StorageAtlas | <i class="fas fa-map-marked-alt"></i> <a href="https://storageatlas.co" target="_blank" style="color:#1e7b6e;">storageatlas.co</a> | Smart Storage Solutions</p>
+  </div>
+</main>
+
+<script>
+  // simple smooth scroll to map / facility demo for keyword clicks
+  function smoothScrollToMap() {
+    const mapCard = document.querySelector('.map-container');
+    if(mapCard) {
+      mapCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      window.scrollTo({ top: document.querySelector('.grid-2col')?.offsetTop - 20, behavior: 'smooth' });
+    }
+  }
+  // attach event listeners to all keyword-link that uses onclick to scroll to map but also prevents default.
+  // also add fallback for any missing.
+  document.querySelectorAll('.keyword-link').forEach(link => {
+    // If the link already has an inline onclick we keep it, but if not, we can also point to map (optional)
+    if (!link.getAttribute('onclick')) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        smoothScrollToMap();
+      });
+    } else {
+      // keep existing inline but ensure it also calls smooth scroll.
+      // but avoid double binding, just ensure the function exists.
+    }
+  });
+  // also make sure that any # links from static article scroll gently.
+</script>
+
+</body>
+</html>
